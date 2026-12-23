@@ -142,12 +142,10 @@ input{-webkit-user-select:text;user-select:text}
   .arrow{width:30px;opacity:.85}
 }
 @media(max-width:600px){
-  body{grid-template-rows:45% minmax(0,1fr)}
   .rail .it b{display:none}.rail .it[aria-pressed=true] b{display:block;min-height:0}.wall .it b{font-size:12px;min-height:0}
   .rail{padding-top:8px}.shades{padding-top:0;gap:6px}.shades button{width:20px;height:20px}:root{--pic:88px}
   #invite{width:88px;right:6px;bottom:8px;padding:6px 4px}#invite i{font-size:14px}#invite small{font-size:10px}
   #roombtn{left:6px;bottom:8px;font-size:0;padding:4px}#roombtn i{width:30px;height:30px}
-  #side{padding-bottom:4px}
   #tabs{scrollbar-width:none}#filters,footer{scrollbar-width:none}
   .tools{padding-top:4px}#groups{flex-wrap:nowrap;overflow-x:auto;max-height:none;min-width:0;scrollbar-width:none}#groups button{flex:none;white-space:nowrap;padding:5px 7px}
   #wall{font-size:13px;padding:5px 10px;white-space:nowrap}
@@ -160,9 +158,9 @@ input{-webkit-user-select:text;user-select:text}
 }
 @media(max-width:600px){#shoot.done .pola{width:calc(38% - 14px)}#find{width:136px;flex:none}}
 @media(max-width:600px) and (max-height:700px){
-  body{grid-template-rows:38% minmax(0,1fr)}:root{--pic:72px}
+  :root{--pic:72px}
   #tabs button{padding:3px 9px;font-size:14px}.tools{padding-top:2px}#filters{padding:4px 2px 2px}footer{padding-top:5px}footer button{padding:5px 11px}
-  #grid h2{font-size:15px;margin:2px 0 0}#worn .off{width:36px;height:36px}#worn .pin{font-size:11px}
+  #grid h2{font-size:15px;margin:2px 0 0}#worn .pin{font-size:11px}
   #shoot.done .pola{width:calc(30% - 14px)}
 }
 @media(min-width:601px) and (max-width:900px) and (orientation:portrait){
@@ -177,6 +175,47 @@ input{-webkit-user-select:text;user-select:text}
 #keepit{width:min(420px,94vw)}#keepit[open]{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px}
 #keepit img{max-width:100%;max-height:62dvh;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;background:#f4e6da}
 #keepit .row{margin:0;justify-content:center}#keepit p{margin:0;font-size:14px;text-align:center}
+#big{display:none}
+@media(max-width:600px){
+  body{grid-template-rows:minmax(0,1fr) auto}
+  #side{position:relative;padding:4px 4px 2px;gap:0}
+  #stage{border-width:4px;border-radius:44% 44% 12px 12px/13% 13% 12px 12px}
+  #stage canvas{left:50%;top:.5%;width:auto;height:101%;transform:translateX(-50%)}
+  #worn{position:absolute;left:11px;top:13%;bottom:58px;z-index:3;width:40px;gap:6px;padding-top:6px;pointer-events:none}
+  #worn li{pointer-events:auto}#worn .pin{display:none}#worn .off{width:38px;height:38px}#worn img{max-width:28px;max-height:30px}
+  #invite{top:26px;bottom:auto;right:18px;width:80px}
+  #roombtn{left:12px;bottom:10px}#rooms{bottom:52px}
+  #big{display:block;position:absolute;right:10px;bottom:10px;z-index:4;background:var(--paper);color:var(--ink);border:1px solid var(--gold);border-radius:99px;padding:8px 16px;font-size:15px;font-weight:700;box-shadow:0 4px 12px #0005}
+  aside{padding:2px 8px 4px}
+  body:not(.open):not(.recall) .tools,body:not(.open):not(.recall) #filters,body:not(.open):not(.recall) footer,body:not(.open):not(.recall) .arrow{display:none}
+  body:not(.open):not(.recall) #closet{flex:none}
+  body:not(.open):not(.recall) #grid{flex:none;height:166px;--pic:76px;display:flex;align-items:flex-start;gap:14px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0}
+  body:not(.open):not(.recall) #grid section{flex:none;margin:0}
+  body:not(.open):not(.recall) #grid h2{position:sticky;left:0;width:max-content;margin:2px 0 0;font-size:14px;line-height:18px}
+  body:not(.open):not(.recall) #grid h2 small,body:not(.open):not(.recall) #grid h2 button{display:none}
+  body:not(.open):not(.recall) .railwrap{border-bottom-width:7px}
+  body:not(.open):not(.recall) .rail,body:not(.open):not(.recall) .wall{display:flex;overflow:visible;height:139px;padding:4px 2px 0}
+  body:not(.open):not(.recall) .wall .cell{flex:0 0 calc(var(--pic)*.82)}
+  body:not(.open):not(.recall) .rail .it b,body:not(.open):not(.recall) .wall .it b{display:none}
+  body:not(.open):not(.recall) .cell .shades{display:none}
+  body:not(.open):not(.recall) .cell:has(.it[aria-pressed=true]){flex:0 0 auto;min-width:calc(var(--pic)*.82)}
+  body:not(.open):not(.recall) .cell:has(.it[aria-pressed=true]) .shades{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,20px);gap:4px 7px;max-width:none;justify-content:start;padding:3px 4px 0}
+  body:not(.open):not(.recall) .cell:has(.it[aria-pressed=true]) .it{width:calc(var(--pic)*.82)}
+  body:not(.open):not(.recall) .oc,body:not(.open):not(.recall) .lay{position:absolute;top:48px;left:0;width:auto;justify-content:flex-start;z-index:2;white-space:nowrap}
+  body:not(.open):not(.recall) .oc button,body:not(.open):not(.recall) .lay{background:var(--paper);color:var(--ink);font-size:10px;padding:2px 4px}
+  body:not(.open):not(.recall) .oc{gap:1px}
+  body:not(.open):not(.recall) .oc button[aria-pressed=true]{background:var(--gold2)}
+  body:not(.open):not(.recall) .none{margin:30px 8px}
+  body.open,body.recall{grid-template-rows:34% minmax(0,1fr)}
+  .oc button{padding:4px 5px;font-size:11px}.oc{gap:2px}
+  body.open #worn{display:none}body.open #invite{width:74px;top:8px}
+}
+@media(max-width:600px) and (max-height:700px){
+  body:not(.open):not(.recall) #grid{height:156px;--pic:60px}
+  body:not(.open):not(.recall) .rail,body:not(.open):not(.recall) .wall{height:129px}
+  body.open,body.recall{grid-template-rows:30% minmax(0,1fr)}
+  #worn .off{width:32px;height:32px}
+}
 </style></head><body>
 <div id="side">
 <ul id="worn" aria-label="What she is wearing"></ul>
@@ -873,6 +912,12 @@ $("#in .result .row")?.append(el("button",{textContent:"Photoshoot",onclick:()=>
 await shoot(o,title)}
 $("#roombtn").setAttribute("aria-label","Background")
 if(innerWidth<=600)$("#find").placeholder="Search"
+const big=el("button",{id:"big"}),spread=v=>{document.body.classList.toggle("open",v)
+big.textContent=v?"Bigger model":"More"
+big.setAttribute("aria-expanded",v)}
+big.onclick=()=>spread(!document.body.classList.contains("open"))
+$("#stage").append(big)
+spread(false)
 const TOUCH=matchMedia("(pointer:coarse)").matches,HOMESCREEN=navigator.standalone===true||matchMedia("(display-mode:standalone)").matches;["touchend","click"].forEach(t=>addEventListener(t,wake,true))
 if(TOUCH){const plain=HTMLAnchorElement.prototype.click
 HTMLAnchorElement.prototype.click=function(){if(!this.download||!this.href.startsWith("data:image/"))return plain.call(this)
