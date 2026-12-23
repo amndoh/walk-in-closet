@@ -125,6 +125,38 @@ h1{font-size:26px;line-height:1.15;margin:2px 0 10px;text-wrap:balance}p{margin:
 #shoot.done .pola canvas{height:min(34dvh,300px)}
 #shoot .row{margin:0;justify-content:center}#shoot .row button{color:var(--cream)}#shoot .row .main{color:#fff}
 @media(prefers-reduced-motion:reduce){.pola,.flash.go{animation:none}}
+#side{position:relative}
+#post{position:absolute;z-index:5;top:18px;right:8px;width:52px;height:39px;transform:rotate(6deg);filter:drop-shadow(0 4px 6px #0008);transition:transform .15s}#post:hover{transform:rotate(0) scale(1.08)}
+#post svg{display:block;width:100%;height:100%}
+#letter{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;padding:16px;background:radial-gradient(ellipse at 50% 45%,#6a4634f2,#1d100bf5 75%);color:var(--ink);place-items:center;overflow:hidden}
+#letter[open]{display:grid}#letter::backdrop{background:none}#letter.away{background:none;transition:background .2s}#letter.away .snow{display:none}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}.snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fffaf0;opacity:.6;animation:snow var(--t) linear infinite}
+@keyframes snow{50%{transform:translate(18px,52vh)}to{transform:translate(-6px,106vh)}}
+.envelope,.sheet{grid-area:1/1}
+.envelope{--w:min(480px,84vw);position:relative;width:var(--w);height:calc(var(--w)*.64);margin-top:calc(var(--w)*.12);perspective:1200px;filter:drop-shadow(0 18px 30px #0009);color:var(--ink)}
+.envelope span{position:absolute;display:block}
+.envelope:focus-visible,.sheet:focus{outline:none}.envelope:focus-visible .seal{outline:2px solid var(--gold2);outline-offset:3px}
+.inner,.pocket{inset:0;border-radius:8px}.inner{background:#d9bf94}
+.pocket{z-index:3;background:linear-gradient(#0000 55%,#c9a25e22),#f7ead9;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.pocket::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,#0000 calc(50% - 1px),#c9a25e 50%,#0000 calc(50% + 1px)) 0 100%/50% 54% no-repeat,linear-gradient(to top left,#0000 calc(50% - 1px),#c9a25e 50%,#0000 calc(50% + 1px)) 100% 100%/50% 54% no-repeat}
+.paper{z-index:2;left:6%;right:6%;top:8%;height:84%;background:var(--paper);border:5px double var(--gold);border-radius:4px}
+.flap{z-index:4;left:0;right:0;top:0;height:60%;transform-origin:50% 0;filter:drop-shadow(0 3px 3px #3a241c55)}.flap::before{content:"";position:absolute;inset:0;background:linear-gradient(#fffaf0,#f1dfc6);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0}
+.seal{z-index:5;left:50%;top:58%;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:47% 53% 50% 50%/52% 48% 54% 46%;background:radial-gradient(circle at 38% 32%,#c8485a,var(--red) 55%,#7c1a2a);box-shadow:0 4px 8px #0006,inset 0 0 0 calc(var(--w)*.011) #8a1f30;color:#f7ead9;font-size:calc(var(--w)*.075);display:grid!important;place-items:center;line-height:1}
+.front{z-index:4;left:0;right:0;top:76%;text-align:center;font-style:italic;font-size:calc(var(--w)*.062);line-height:1}
+.hint{z-index:4;left:0;right:0;top:calc(100% + 18px);text-align:center;color:var(--gold2);font-style:italic;font-size:17px}
+.sealed .envelope{animation:arrive .8s ease-out}.sealed .seal{animation:pulse 2.4s 1s ease-in-out infinite}
+@keyframes arrive{from{transform:translateY(-60px) rotate(-5deg);opacity:0}}@keyframes pulse{50%{transform:scale(1.07)}}
+.opening .hint,.opening .front{opacity:0;transition:opacity .2s}.opening .seal{transform:scale(1.3);opacity:0;transition:.3s}
+.opening .flap{animation:flap .7s .25s ease-in-out forwards}.opening .paper{animation:rise .75s .9s ease-in-out forwards}
+@keyframes flap{49%{z-index:4}50%{z-index:1}to{transform:rotateX(180deg);z-index:1}}@keyframes rise{to{transform:translateY(-52%)}}
+.sheet{display:none;position:relative;width:min(560px,92vw);max-height:calc(100dvh - 40px);overflow:auto;padding:30px 34px 26px;background:var(--paper);border:12px double var(--gold);border-radius:6px;text-align:center;box-shadow:0 20px 50px #0009}
+.open .envelope{display:none}.open .sheet{display:block;animation:unfold .45s ease-out}@keyframes unfold{from{transform:translateY(-30px) scale(.8);opacity:.2}}
+.star{color:var(--gold);font-size:26px;line-height:1;margin-bottom:12px}
+.sheet p{margin:0}.poem span{display:block;font-size:clamp(17px,2.5vh + 4px,22px);font-style:italic;line-height:1.5;text-wrap:balance}
+.sheet .wish{margin-top:20px;font-size:32px;font-style:italic;line-height:1.1;color:var(--red)}.sheet .from{margin-top:8px;font-size:20px;font-style:italic}
+.sheet .done{margin-top:22px;padding:9px 24px;border-radius:99px;background:var(--red);color:#fff;font-weight:700}
+@media(max-width:600px){#post{top:3px;right:auto;left:5px;width:42px;height:32px;transform:rotate(-6deg)}.sheet{padding:22px 14px 20px}.poem span{font-size:clamp(15px,4.35vw,19px)}.envelope{--w:min(480px,88vw)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}#letter *{animation:none!important;transition:none!important}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#34221c}
 body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 input{-webkit-user-select:text;user-select:text}
@@ -910,6 +942,37 @@ const o={...on},title=game.t[0]
 await readyPlain(late)
 $("#in .result .row")?.append(el("button",{textContent:"Photoshoot",onclick:()=>shoot(o,title)}))
 await shoot(o,title)}
+const LETTER={front:"Till dig",hint:"Tryck för att öppna",poem:["Minns du den tiden, för länge sen,","när man klädde sin modell om och om igen?","Nu är den tillbaka, och gjord just för dig,","hela spelet skapat på två kvällar av mig.","Så öppna garderoben och kliv in,","och skapa en look som är helt och hållet din."],wish:"God jul!",from:"/ Din syster",done:"Till garderoben",icon:"Läs julbrevet"}
+const letterBox=el("dialog",{id:"letter"}),post=el("button",{id:"post",hidden:true,title:LETTER.icon,onclick:()=>openLetter("open")})
+letterBox.setAttribute("aria-label",LETTER.icon)
+letterBox.lang=post.lang="sv"
+post.setAttribute("aria-label",LETTER.icon)
+post.innerHTML='<svg viewBox="0 0 48 36" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="33" rx="3" fill="#fffaf0" stroke="#c9a25e" stroke-width="2"/><path d="M2.5 33 18 18M45.5 33 30 18" fill="none" stroke="#c9a25e" stroke-width="1.5"/><path d="M2.5 3.5 24 22 45.5 3.5" fill="#f7ead9" stroke="#c9a25e" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="20" r="6.5" fill="#9d2638"/><path d="M24 23.3c-2.300-1.600-3.300-2.700-3.300-4a1.700 1.700 0 0 1 3.300-.6 1.700 1.700 0 0 1 3.300.6c0 1.300-1 2.400-3.300 4z" fill="#f7ead9"/><\/svg>'
+const sheet=el("article",{className:"sheet"},el("div",{className:"star",textContent:"✦"}),el("p",{className:"poem"},...LETTER.poem.map(l=>el("span",{textContent:l}))),el("p",{className:"wish",textContent:LETTER.wish}),el("p",{className:"from",textContent:LETTER.from}),el("button",{className:"done",textContent:LETTER.done,onclick:()=>closeLetter()}))
+sheet.tabIndex=-1
+const envelope=el("button",{className:"envelope",onclick:()=>unseal()},el("span",{className:"inner"}),el("span",{className:"paper"}),el("span",{className:"pocket"}),el("span",{className:"flap"}),el("span",{className:"seal",textContent:"♥"}),el("span",{className:"front",textContent:LETTER.front}),el("span",{className:"hint",textContent:LETTER.hint}))
+const snow=el("div",{className:"snow"},...Array.from({length:22},(_,n)=>{const f=el("i")
+f.style.cssText=`left:${n*47%100}%;--s:${3+n%4}px;--t:${9+n*5%8}s;animation-delay:-${n*3.7%16}s`
+return f}))
+snow.setAttribute("aria-hidden","true")
+letterBox.append(snow,envelope,sheet)
+document.body.append(letterBox)
+$("#side").append(post)
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches
+function openLetter(how){letterBox.className=how
+letterBox.showModal();(how==="open"?sheet:envelope).focus({preventScroll:true})}function unseal(){if(letterBox.className!=="sealed")return
+letterBox.className="opening"
+keepIn("dressup-letter",true)
+setTimeout(()=>{if(!letterBox.open)return
+letterBox.className="open"
+sheet.focus({preventScroll:true})},calm()?0:1700)}async function closeLetter(){post.hidden=false
+if(!calm()&&letterBox.className==="open"){const a=sheet.getBoundingClientRect(),b=post.getBoundingClientRect()
+letterBox.classList.add("away")
+await sheet.animate([{transform:"none",opacity:1},{transform:`translate(${b.x+b.width/2-a.x-a.width/2}px,${b.y+b.height/2-a.y-a.height/2}px) scale(${b.width/a.width})`,opacity:.3}],{duration:420,easing:"ease-in"}).finished.catch(()=>{})}letterBox.close()}letterBox.addEventListener("cancel",e=>{e.preventDefault()
+closeLetter()})
+letterBox.addEventListener("close",()=>{post.hidden=false})
+if(from("dressup-letter",false))post.hidden=false
+else openLetter("sealed")
 $("#roombtn").setAttribute("aria-label","Background")
 if(innerWidth<=600)$("#find").placeholder="Search"
 const big=el("button",{id:"big"}),spread=v=>{document.body.classList.toggle("open",v)
