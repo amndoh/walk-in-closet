@@ -237,7 +237,9 @@ input{-webkit-user-select:text;user-select:text}
   body:not(.open):not(.recall) .oc button,body:not(.open):not(.recall) .lay{background:var(--paper);color:var(--ink);font-size:10px;padding:2px 4px}
   body:not(.open):not(.recall) .oc{gap:1px}
   body:not(.open):not(.recall) .oc button[aria-pressed=true]{background:var(--gold2)}
-  body:not(.open):not(.recall) .lay{padding:5px 6px;top:56px}
+  body:not(.open):not(.recall) .lay{padding:5px 6px;top:calc(var(--pic) + 26px)}
+  body:not(.open):not(.recall) .cell:has(.lay:not([hidden])){flex:0 0 76px}
+  body:not(.open):not(.recall) .cell:has(.lay:not([hidden])) .lay{left:4px}
   body:not(.open):not(.recall) .none{margin:30px 8px}
   body.open,body.recall{grid-template-rows:34% minmax(0,1fr)}
   .oc button{padding:4px 5px;font-size:11px}.oc{gap:2px}
