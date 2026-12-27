@@ -1126,7 +1126,10 @@ s.strokeStyle=`rgba(45,22,14,${a})`
 s.stroke(q.line)}})
 s.restore()
 to.globalCompositeOperation=how
-to.drawImage(s.canvas,0,0)}function paint(o,w,to){const back=x,g=s=>by[o[s]],hood=g("knit")?.hood
+to.drawImage(s.canvas,0,0)}const SNUG={"light-blue-sparkle-halter-dress":1700,"pink-rose-one-shoulder-dress":1700,pants:1950,"black-leggings":1500,"black-capris":1500,"white-foldover-capris":1500,"grey-pinstripe-flares":1500,"navy-flared-trousers":1500}
+const HIP=1300
+const model=k=>k&&(by[k]?.model||k.split("~")[0])
+function paint(o,w,to){const back=x,g=s=>by[o[s]],hood=g("knit")?.hood
 x=to
 const covered=w.some(i=>["under","top","dress","knit"].includes(i.slot)||i.tucked||i.slot==="vest"&&(i.closedOf||i.outer))
 x.globalCompositeOperation="source-over"
@@ -1151,7 +1154,11 @@ x.globalCompositeOperation="source-over"}const v=w.find(i=>i.slot==="vest"&&!i.t
 const shirt=w.find(i=>i.tucked)||["top","under"].map(s=>w.find(i=>i.slot===s)).find(i=>i?.collar)
 const skirt=o.skirt&&w.find(i=>i.id===o.skirt&&i.slot==="overskirt")
 const tuck=under(g("shoes"),g("bottom"))
-w.forEach(i=>{if(i.slot==="earrings"&&g("hair")?.front){const f=g("hair").front
+w.forEach(i=>{const low=i.slot!=="socks"?0:SNUG[model(o.dress)]||SNUG[model(o.bottom)]||(o.dress||o.bottom?HIP:0)
+if(low){x.save()
+x.beginPath()
+x.rect(0,low,W,H-low)
+x.clip()}if(i.slot==="earrings"&&g("hair")?.front){const f=g("hair").front
 s.globalCompositeOperation="source-over"
 s.clearRect(0,0,W,H)
 s.drawImage(i.img.el,i.img.x,i.img.y)
@@ -1186,7 +1193,8 @@ s.clearRect(944,940,560,900)
 s.clearRect(0,1180,600,600)
 s.clearRect(904,1180,600,600)}if(hands)s.drawImage(D.hands.el,D.hands.x,D.hands.y)
 x.drawImage(s.canvas,0,0)}if(shirt?.collar&&!hood&&shirt!==i&&(i.slot==="knit"||i.slot==="vest"&&i.soft&&!i.tucked))put(shirt.collar)
-if(i.slot==="vest"&&hood&&!STANDS(i))put(hood)})
+if(i.slot==="vest"&&hood&&!STANDS(i))put(hood)
+if(low)x.restore()})
 x.globalCompositeOperation="destination-over";[...w].reverse().sort((a,b)=>(a.slot==="bag")-(b.slot==="bag")).forEach(i=>i.back&&(i.slot==="bag"?x.drawImage(i.back.el,i.back.x+i.at[0],i.back.y+i.at[1]):hat&&i.slot==="hair"?hatted(i.back,i,hat,x,"destination-over"):put(i.back)))
 x.globalCompositeOperation="source-over"
 x=back}let turn=0
@@ -1927,7 +1935,7 @@ closeLetter()})
 letterBox.addEventListener("close",()=>{post.hidden=false})
 if(from("dressup-letter",false))post.hidden=false
 else openLetter("sealed")
-const NOTES=[{v:"1.4",date:"27 December 2026",lines:["Small tidy-ups on six older clothes and shoes."]},{v:"1.3",date:"27 December 2026",lines:["Hair falls naturally under every hat.","No more thin black lines above seven hairstyles."]},{v:"1.2",date:"26 December 2026",lines:["Cleaner edges on eight hairstyles.","No more white spots in her eyes with the middle part."]},{v:"1.1",date:"26 December 2026",lines:["New pieces: a lace top, a velvet kimono, two fringe bags, a tapestry jacket, jewelry, a hairstyle and more. They say NEW until you try them on.","Some come in versions: choose sleeves, ruffles, fringe or strap length while she wears them.","The closet now opens with the whole racks, and several hairstyles are tidier around her face."]}]
+const NOTES=[{v:"1.6",date:"27 December 2026",lines:["Tights now stay neatly under all dresses, skirts and pants."]},{v:"1.5",date:"27 December 2026",lines:["Tights no longer stick out beside two of the long dresses."]},{v:"1.4",date:"27 December 2026",lines:["Small tidy-ups on six older clothes and shoes."]},{v:"1.3",date:"27 December 2026",lines:["Hair falls naturally under every hat.","No more thin black lines above seven hairstyles."]},{v:"1.2",date:"26 December 2026",lines:["Cleaner edges on eight hairstyles.","No more white spots in her eyes with the middle part."]},{v:"1.1",date:"26 December 2026",lines:["New pieces: a lace top, a velvet kimono, two fringe bags, a tapestry jacket, jewelry, a hairstyle and more. They say NEW until you try them on.","Some come in versions: choose sleeves, ruffles, fringe or strap length while she wears them.","The closet now opens with the whole racks, and several hairstyles are tidier around her face."]}]
 const NEWS_MAX=3
 {const now=NOTES[0].v,newer=(a,b)=>a.localeCompare(b,"en",{numeric:true})>0,saved=from("dressup-news",null)
 const seen=saved??(from("dressup-letter",false)?"1.0":now),missed=NOTES.filter(n=>newer(n.v,seen))
