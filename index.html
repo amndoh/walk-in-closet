@@ -476,11 +476,19 @@ body.lying{grid-template-columns:minmax(0,36%) minmax(0,1fr);grid-template-rows:
 @media(max-width:600px){#card .row{gap:6px}#card .row button{padding:7px 10px;font-size:15px;white-space:nowrap}}
 .tk button{padding:5px 9px}
 @media(max-width:600px){
-  body:not(.open):not(.recall) #grid .cell:has(.tk:not([hidden])){flex:0 0 auto;width:calc(var(--pic)*.82 + 88px);padding-right:88px}
   body:not(.open):not(.recall) .tk{position:absolute;top:26px;left:auto;right:2px;width:84px;z-index:2;flex-direction:column;align-items:flex-start;gap:4px;padding:0}
-  body:not(.open):not(.recall) #grid .cell.fam:has(.tk:not([hidden])){width:auto}
   body:not(.open):not(.recall) .tk button{background:var(--paper);color:var(--ink);font-size:11px;padding:4px 7px}
   body:not(.open):not(.recall) .tk button[aria-pressed=true]{background:var(--gold2)}
+}
+@media(max-width:600px){
+  body:not(.open):not(.recall) #grid .cell:has(.it[aria-pressed=true]):has(.tk:not([hidden]),.it[data-slot=top]~.lay:not([hidden])){display:grid;grid-template-columns:auto auto auto auto minmax(0,1fr);column-gap:6px;align-items:start;justify-items:start;flex:0 0 auto;width:auto;min-width:0;padding-right:4px}
+  body:not(.open):not(.recall) #grid .cell:has(.it[aria-pressed=true]):has(.tk:not([hidden]),.it[data-slot=top]~.lay:not([hidden]))>*{grid-row:1}
+  body:not(.open):not(.recall) #grid .cell:has(.it[aria-pressed=true]):has(.tk:not([hidden]),.it[data-slot=top]~.lay:not([hidden])) .it{grid-column:1}
+  body:not(.open):not(.recall) #grid .cell:has(.it[aria-pressed=true]):has(.tk:not([hidden]),.it[data-slot=top]~.lay:not([hidden])) .varies{grid-column:2;margin:0;padding-top:3px}
+  body:not(.open):not(.recall) #grid .cell:has(.it[aria-pressed=true]):has(.tk:not([hidden]),.it[data-slot=top]~.lay:not([hidden])) .tk{grid-column:3;position:static;width:auto}
+  body:not(.open):not(.recall) #grid .cell:has(.it[aria-pressed=true]):has(.tk:not([hidden]),.it[data-slot=top]~.lay:not([hidden])) .lay{grid-column:4;position:static;margin:0}
+  body:not(.open):not(.recall) #grid .cell:has(.it[aria-pressed=true]):has(.tk:not([hidden]),.it[data-slot=top]~.lay:not([hidden])) .shades{grid-row:2;grid-column:1/-1;margin:0}
+  body:not(.open):not(.recall) #grid .cell:has(.it[aria-pressed=true]):has(.tk:not([hidden]),.it[data-slot=top]~.lay:not([hidden])) .heart{left:calc(var(--pic)*.82 - 24px);right:auto}
 }
 </style></head><body>
 <div id="side">
@@ -1022,9 +1030,7 @@ const open=mixing&&mixing.fam===c.fam
 if(open)closeMixer()
 famPick[c.id]=famVersion(c,{...vary,Sleeves:c.vary.Sleeves},from)||nv
 let k=keyOf(on,from),o
-if(k){o={...on,[k]:nv.id}
-if(k==="under"&&!LONG(nv)){o.top=nv.id
-delete o.under}o=clean(o)}else o=putOn(on,nv)
+if(k){o=clean({...on,[k]:nv.id})}else o=putOn(on,nv)
 tryOn(nv)
 change(o)
 if(open)openMixer(by[nv.model])}function famSync(){if(flowing)return
@@ -1116,8 +1122,149 @@ x.rect(0,0,W,FY)
 x.clip()
 put(i.img)
 x.restore()}x.clearRect(FX,r.from+(SHEER(i)?46:12),FW,H)
-put(r)}const TUCKS=[["","Out"],["in","Tucked in"],["belt","Under belt"]],HERS=754
-const tuckRim=70,cutOf=i=>[i.id.split("~")[0],i.img.w,i.img.h].join(),bends=new Map,waists=new Map,hemsOf=new Map,memo=(m,k,f)=>{if(!m.has(k)){if(m.size>60)m.delete(m.keys().next().value)
+put(r)}const TOPS=["under2","under","top"],kin=i=>i.fam||lead(i).id,topsOf=o=>TOPS.map(k=>by[o[k]]).filter(i=>i?.slot==="top")
+const setTops=(o,l)=>{o={...o}
+TOPS.forEach((k,n)=>{const i=l[l.length-3+n]
+if(i)o[k]=i.id
+else delete o[k]})
+return o}
+function topMove(o,i){const l=topsOf(o),n=l.findIndex(j=>kin(j)===kin(i))
+if(!l.length)return null
+if(n>=0){const r=l.filter((_,k)=>k!==n)
+return l.length<2?null:n===l.length-1?["Wear under",[l[n],...r]]:["Wear on top",[...r,l[n]]]}return l.length>2?null:LONG(i)&&!l.some(LONG)?["Layer under",[i,...l]]:["Layer over",[...l,i]]}const Y0=440,Y1=1560,slims=new Map,gones=new Map,plans=new Map,HIGH=i=>/turtleneck|neck-scarf|high-neck|tie-neck/.test(i.id)
+let herAir
+const air=()=>herAir||=(()=>{const at=alphaOf([D.trim],Y0,Y1),top=[-1,1].map(d=>{for(let y=700;y<1100;y++){let n=0
+for(let q=140;q<220;q++)n+=at(HERS+d*q,y)<60
+if(n>4)return y}return 1100})
+return{at:at,top:top}})()
+const planOf=i=>memo(plans,cutOf(i),()=>{const at=alphaOf([i.img],Y0,Y1),long=i.group!=="Camis and tanks",line=long?i.line||D.line:null,N=Y1-Y0,up=new Array(W).fill(0),down=new Array(W).fill(0)
+for(let q=0;q<W;q++)for(let y=Y0;y<Y1;y++)if(at(q,y)>110){up[q]||=y
+down[q]=y}const side=[0,1].map(s=>{const d=s?1:-1,body=[],wall=[],out=[],into=[]
+const seam=y=>{const k=line.findIndex(q=>q[1]>=y),e=line[k<0?line.length-1:k],p=line[k<0?line.length-1:Math.max(k-1,0)]
+return Math.round(p[1]===e[1]?e[0]:p[0]+(e[0]-p[0])*(y-p[1])/(e[1]-p[1]))-HERS},has=(q,y)=>at(HERS+d*q,y)>60||air().at(HERS+d*q,y)>60&&y<1330,own=(q,y)=>at(HERS+d*q,y)>60
+let end=0
+for(let q=-170;q<170;q++)end=Math.max(end,down[HERS+q])
+const raw=[]
+let slv=0
+const mid=y=>{const k=Math.max(1,D.line.findIndex(q=>q[1]>=y)),[a,b]=[D.line[k-1],D.line[k]]
+return Math.round(a[0]+(b[0]-a[0])*Math.min(1,Math.max(0,(y-a[1])/(b[1]-a[1]))))-HERS+50}
+for(let y=Y0;y<Y1;y++){let z=460
+if(line&&y>=line[0][1]){const q0=seam(y),m=mid(y)
+let far=0,near=0
+for(let q=q0+4;q<460;q++)if(own(q,y)){near++
+far+=q>=m}if(y<690?near>8:own(m-6,y)&&own(m+6,y)||slv>0&&far>4)slv=40
+else slv--
+if(slv===40||slv>0&&near>12){z=q0
+if(y>640)for(let k=0;k<45;k++){if(!has(q0-k,y)){z=q0-k
+break}if(k&&!has(q0+k,y)){let on=0
+for(let q=q0+k;q<460;q++)on+=own(q,y)
+if(on>12)z=q0+k
+break}}if(y>end+6)z=60}}raw.push(z)}const zone=raw.map((v,n)=>{if(v===460||v===60)return v
+const l=raw.slice(Math.max(0,n-7),n+8).filter(q=>q<460&&q>60).sort((a,b)=>a-b)
+return l[l.length>>1]})
+for(let n=0;n<N;n++){const z=zone[n]
+let b=0,a=0,c=0
+wall.push(z)
+for(let q=z;q>0;q--)if(at(HERS+d*q,n+Y0)>110){b=q
+break}if(z<460)for(let q=z+1;q<460;q++)if(at(HERS+d*q,n+Y0)>110){c||=q
+a=q}body.push(b)
+out.push(a)
+into.push(c)}const best=(l,a,b,f)=>{let r=-1,m=-1e9
+for(let n=a-Y0;n<b-Y0;n++)if(l[n]&&f(n)>m){m=f(n)
+r=n}return r}
+const top=best(body,560,900,n=>body[n]-n),stop=body.findIndex((v,n)=>n>860-Y0&&!v),hem=best(body,860,stop<0?Y1:stop+Y0,n=>Math.min(body[n],190)+n),first=out.findIndex(Boolean),cuff=best(out,Y0,Y1,n=>n+out[n]*1.2),x=q=>HERS+d*q
+const arm=first>=0&&out.filter(Boolean).length>40,on=arm&&up[x(190)]&&up[x(190)]<=548
+let peak=0
+if(on){let m=1e9
+for(let q=90;q<270;q++)if(up[x(q)]&&up[x(q)]<m){m=up[x(q)]
+peak=q}}return{pit:first>=0?700-Y0:0,body:body,wall:wall,out:out,into:into,top:top,hem:hem,first:first,cuff:cuff,arm:arm,peak:peak,last:out.findLastIndex(Boolean)}})
+return{up:up,down:down,side:side}})
+const goneOf=(a,b)=>memo(gones,cutOf(a)+" "+cutOf(b),()=>{const A=planOf(a),B=planOf(b),gone=new Path2D,bare=new Path2D,gap=new Path2D,lines=[]
+const cut=(d,n,q0,q1)=>{if(q1>q0)gone.rect(d<0?HERS-q1:HERS+q0,n+Y0,q1-q0,1)}
+const ease=(d,n0,e,R,own,wall)=>{const l=[]
+for(let k=0;k<=R;k++){const n=n0+k,o=own[n]
+if(!o)continue
+const q=o-e*(1-Math.sin(Math.PI/2*k/R))
+cut(d,n,Math.round(q),wall(n))
+l.push([d*q,n])}if(e>4)draw(l)}
+const draw=l=>{const p=new Path2D
+l.forEach(([q,n],k)=>p[k&&Math.abs(q-l[k-1][0])<6?"lineTo":"moveTo"](HERS+q,n+Y0))
+lines.push(p)};[0,1].forEach(s=>{const d=s?1:-1,p=A.side[s],q=B.side[s],wall=n=>p.wall[n]
+if(q.top>=0&&q.hem>q.top){const wide=n=>Math.max(...q.body.slice(Math.max(q.top,n-14),n+1)),edge=[],over=n=>Math.max(0,p.body[n]-(n>q.hem-14?wide(n):q.body[n])),from=Math.max(q.top,680-Y0,p.arm&&!q.arm?p.pit:0),e0=over(from),R0=Math.min(60,20+e0)
+for(let n=from;n<=q.hem;n++){if(!q.body[n]||!p.body[n])continue
+const k=n-from,m=e0>3&&k<R0?e0*(1-Math.sin(Math.PI/2*k/R0)):0
+const v=Math.round((n>q.hem-14?wide(n):q.body[n])+Math.min(m,over(n)))
+cut(d,n,v,wall(n))
+if(p.arm&&p.out[n]&&n+Y0>=air().top[s]&&over(n)&&wall(n)>v){const f=Math.min(1,(n+Y0-air().top[s])/70)**.6,t=wall(n)+3-v,u=t*f,a=v+(t-u)/2
+gap.rect(d<0?HERS-a-u:HERS+a,n+Y0,u,1)}if(p.arm&&!q.arm&&p.out[n]&&p.into[n]-wall(n)<3&&wall(n)-v>3)edge.push([d*wall(n),n])}if(edge.length>4)draw(edge)
+if(e0>3){const l=[]
+for(let k=0;k<R0;k++){const n=from+k,v=e0*(1-Math.sin(Math.PI/2*k/R0))
+if(q.body[n]&&over(n)>v)l.push([d*(q.body[n]+v),n])}draw(l)}const e=over(q.hem)
+if(e>0)ease(d,q.hem+1,e,Math.min(100,30+e),p.body,wall)}if(p.arm&&q.arm){const more=p.last-q.last,e=Math.max(0,p.out[q.cuff]-q.out[q.cuff]),none=more<26||e>12&&(more<150||q.cuff+Y0>1080)
+if(none)for(let n=q.first;n<p.out.length;n++){cut(d,n,wall(n)+1,460)
+bare.rect(d<0?0:HERS+wall(n)+1,n+Y0,d<0?HERS-wall(n)-1:W,1)}else{for(let n=q.first;n<=q.cuff;n++)if(q.out[n]){cut(d,n,q.out[n],460)
+if(q.into[n]>q.wall[n]+3)cut(d,n,wall(n)+1,Math.min(q.into[n],460))}if(e>0)ease(d,q.cuff+1,e,Math.min(60,24+e),p.out,()=>460)}}if(q.peak)for(let x=q.peak;x<460;x++){const v=B.up[HERS+d*x]
+if(v&&v<800)gone.rect(HERS+d*x,0,1,v+2)}})
+const thin=(l,most)=>{l=l.filter(v=>v>0).sort((a,b)=>a-b)
+return l.length&&l[l.length*.85|0]<most},cols=[...Array(300).keys()].map(q=>q+HERS-150)
+if(thin(cols.map(x=>A.down[x]&&B.down[x]?A.down[x]-B.down[x]:0),18))cols.concat([...Array(60).keys()].flatMap(q=>[HERS-151-q,HERS+150+q])).forEach(x=>B.down[x]>860&&gone.rect(x,B.down[x]-2,1,60))
+if(thin(cols.map(x=>A.up[x]&&B.up[x]?B.up[x]-A.up[x]:0),12))cols.forEach(x=>B.up[x]&&gone.rect(x,0,1,B.up[x]+2))
+return{gone:gone,bare:bare,gap:gap,lines:lines}})
+function crumbs(p,over){const w=W/2,h=(Y1-Y0)/2,k=el("canvas",{width:w,height:h}).getContext("2d",{willReadFrequently:true}),lay=l=>{k.setTransform(.5,0,0,.5,0,-Y0/2)
+l.forEach(q=>k.drawImage(q.el,q.x,q.y))
+const d=k.getImageData(0,0,w,h).data
+k.setTransform(1,0,0,1,0,0)
+k.clearRect(0,0,w,h)
+return d}
+const top=lay(over.map(i=>i.img)),own=lay([p]),m=new Uint8Array(w*h),bad=[]
+for(let n=w;n<w*h-w;n++)m[n]=own[n*4+3]>20&&top[n*4+3]<200?1:0
+for(let n=0;n<w*h;n++)if(m[n]===1){const l=[n]
+m[n]=2
+let on=0,full=0
+for(let a=0;a<l.length;a++){const q=l[a]
+full+=own[q*4+3]>130
+for(const o of[1,-1,w,-w]){if(m[q+o]===1){m[q+o]=2
+l.push(q+o)}else if(top[(q+o)*4+3]>=200)on++}}if(full<14||!on&&l.length<900)bad.push(l)}if(!bad.length)return
+const c=p.el.getContext("2d")
+c.save()
+c.setTransform(1,0,0,1,-p.x,-p.y)
+bad.forEach(l=>l.forEach(q=>c.clearRect(q%w*2,(q/w|0)*2+Y0,2,2)))
+c.restore()}const inkOf=(p,cut)=>{const c=el("canvas",{width:p.el.width,height:p.el.height}),k=c.getContext("2d")
+k.drawImage(p.el,0,0)
+k.globalCompositeOperation="destination-in"
+k.drawImage(cut.el,cut.x-p.x,cut.y-p.y)
+return{...p,el:c,ok:1}}
+function slim(w){const t=w.filter(i=>i.slot==="under"||i.slot==="top")
+if(t.length<2||!ready4(t))return w
+const put=new Map
+if(slims.size>8)slims.clear()
+t.slice(0,-1).forEach((i,n)=>{const over=t.slice(n+1)
+put.set(i,memo(slims,[i,...over].map((j,m)=>m?cutOf(j):j.id+cutOf(j)).join(" "),()=>{const g=over.map(j=>goneOf(i,j)),p=i.img,h=i.hide,sheet=(x,y,w,h)=>{const c=el("canvas",{width:w,height:h}),k=c.getContext("2d")
+k.translate(-x,-y)
+return[{x:x,y:y,w:w,h:h,el:c,ok:1},k]}
+const[img,k]=sheet(p.x,p.y,p.w,p.h)
+k.drawImage(p.el,p.x,p.y)
+k.globalCompositeOperation="destination-out"
+g.forEach(q=>k.fill(q.gone))
+k.globalCompositeOperation="source-atop"
+k.lineJoin="round"
+g.forEach(q=>q.lines.forEach(l=>{for(const[t,o]of[[18,.08],[10,.1],[5,.55]]){k.lineWidth=t
+k.strokeStyle=`rgba(45,22,14,${o})`
+k.stroke(l)}}))
+const x=Math.min(p.x,h?.x??W),y=Math.min(p.y,h?.y??H),[hide,q]=sheet(x,y,Math.max(p.x+p.w,h?h.x+h.w:0)-x,Math.max(p.y+p.h,h?h.y+h.h:0)-y)
+if(h)q.drawImage(h.el,h.x,h.y)
+q.globalCompositeOperation="destination-out"
+g.forEach(j=>q.fill(j.bare))
+q.globalCompositeOperation="source-over"
+g.forEach(j=>q.fill(j.gap))
+crumbs(img,over)
+return{img:img,from:i.img.el,hide:hide,by:over.map(cutOf).join()}}))})
+return w.map(i=>{const p=put.get(i)
+return p?{...i,img:p.from===i.img.el?p.img:inkOf(i.img,p.img),hide:p.hide,slimBy:p.by}:i})}const sleeveRank=i=>LONG(i)||i.group==="Long sleeves"?2:i.group==="Camis and tanks"?0:1
+const armTop=w=>w.filter(i=>["under","top"].includes(i.slot)&&i.line).reduce((a,i)=>!a||sleeveRank(i)>=sleeveRank(a)?i:a,null)
+const collarOn=(i,w)=>i.slot==="top"||i.slot==="under"?!i.collar&&!HIGH(i)&&w.slice(0,w.indexOf(i)).findLast(j=>j.slot==="under"&&j.collar)?.collar:null
+const TUCKS=[["","Out"],["in","Tucked in"],["belt","Under belt"]],HERS=754
+const tuckRim=70,cutOf=i=>[i.id.split("~")[0],i.img.w,i.img.h,i.slimBy].join(),bends=new Map,waists=new Map,hemsOf=new Map,memo=(m,k,f)=>{if(!m.has(k)){if(m.size>60)m.delete(m.keys().next().value)
 m.set(k,f())}return m.get(k)}
 const ready4=l=>l.every(i=>i.img.el&&i.img.ok!==0&&(i.img.el.naturalWidth||i.img.el.width))
 const tuckBelt=w=>w.filter(i=>i.slot==="belt"&&!/wrap-belt/.test(i.id)),tuckTops=w=>w.filter(i=>["under","top"].includes(i.slot))
@@ -1253,7 +1400,7 @@ n.append(...k.flat().filter(v=>v!=null&&v!==false))
 return n}
 const keepIn=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}},from=(k,d)=>{try{return JSON.parse((localStorage.getItem(k)||"null").replace(/(mk-black-mascara)~[0-9a-f]{6}/g,"$1"))??d}catch(e){return d}}
-const HOME={necklace2:"necklace",necklace3:"necklace",skirt:"bottom",under:"top"},DRAWN={necklace2:"necklace",necklace3:"necklace",skirt:"overskirt",under:"under"},NECK=["necklace","necklace2","necklace3"]
+const HOME={necklace2:"necklace",necklace3:"necklace",skirt:"bottom",under:"top",under2:"top"},DRAWN={necklace2:"necklace",necklace3:"necklace",skirt:"overskirt",under:"under",under2:"under"},NECK=["necklace","necklace2","necklace3"]
 const STACK={necklace:NECK,bracelet:["bracelet","bracelet2","bracelet3"],ring:["ring","ring2"]}
 for(const s of["bracelet","ring"])STACK[s].slice(1).forEach(k=>HOME[k]=DRAWN[k]=s)
 const apart=(a,b)=>a.img.x+a.img.w<=b.img.x||b.img.x+b.img.w<=a.img.x||a.img.y+a.img.h<=b.img.y||b.img.y+b.img.h<=a.img.y
@@ -1264,14 +1411,13 @@ if(by[o.top]?.outer){o.vest=o.top
 delete o.top}for(const k in o)if(k!=="tuck"&&(!by[o[k]]||by[o[k]].slot!==(HOME[k]||k)))delete o[k]
 if(o.skirt&&!o.bottom){o.bottom=o.skirt
 delete o.skirt}if(o.skirt&&!(SKIRT(by[o.skirt])&&LEGS(by[o.bottom])))delete o.skirt
-if(o.under&&!o.top){o.top=o.under
-delete o.under}if(o.under&&!(LONG(by[o.under])&&OVER(by[o.top])))delete o.under
+if(o.under||o.under2)o=setTops(o,topsOf(o).filter((i,n,l)=>!l.slice(n+1).some(j=>kin(j)===kin(i))))
 for(const s in STACK){const l=[...new Set(STACK[s].map(k=>o[k]).filter(Boolean))]
 STACK[s].forEach((k,n)=>{if(l[n])o[k]=l[n]
 else delete o[k]})}if(!o.top||!(o.tuck==="in"?o.bottom||o.overskirt:o.tuck==="belt"&&o.belt))delete o.tuck
 o.hair||="straight"
 return o}
-const UPPER=["top","under","dress","knit"]
+const UPPER=["top","under","under2","dress","knit"]
 const back=o=>by[o?.top]?.outer&&o.beneath?{...o,...Object.fromEntries(UPPER.map(k=>[k,o.beneath[k]])),vest:o.top}:o
 const keyOf=(o,i)=>Object.keys(o).find(k=>base(by[o[k]])===i||i.fam&&by[o[k]]?.fam===i.fam)
 const any=l=>l[Math.random()*l.length|0],mixUp=l=>{l=[...l]
@@ -1533,11 +1679,11 @@ for(let y=0;y<PH;y++){const r=y>cuff-15?[a,b]:rows[y]
 if(!r)continue
 if(!whole[0])k.clearRect(0,y+PY,r[0],1)
 if(!whole[1])k.clearRect(r[1],y+PY,W/2-r[1],1)}}function inOrder(o){const g=s=>by[o[s]],hood=g("knit")?.hood
-let has=Object.keys(o).filter(k=>by[o[k]]).map(k=>DRAWN[k]?{...by[o[k]],slot:DRAWN[k]}:by[o[k]])
+let has=Object.keys(o).filter(k=>by[o[k]]).map(k=>DRAWN[k]?{...by[o[k]],slot:DRAWN[k],deep:k==="under2"}:by[o[k]])
 has=[...has.filter(i=>i.slot!=="bracelet"),...pile(has.filter(i=>i.slot==="bracelet")).reverse()]
 const shirt=has.findIndex(i=>i.slot==="vest"&&i.collar)
 if(shirt>=0&&g("knit")?.group==="Sweaters"){const v=has[shirt]
-has[shirt]={...by[v.closed]||v,tucked:true}}const tuck=under(g("shoes"),g("bottom")),at=i=>i.tucked?ORDER.indexOf("knit")-.05:i.slot==="shoes"&&tuck?ORDER.indexOf("bottom")+.05:i.slot==="shoes"&&g("dress")?.train?ORDER.indexOf("dress")+.1:i.slot==="belt"&&(g("dress")||/wrap-belt/.test(i.id))?ORDER.indexOf("dress")+.5:i.slot==="necklace"&&(hood||CARDIGAN(g("knit")))?ORDER.indexOf("knit")-.1:i.slot==="necklace"?ORDER.indexOf("vest")-.1:ORDER.indexOf(i.slot)
+has[shirt]={...by[v.closed]||v,tucked:true}}const tuck=under(g("shoes"),g("bottom")),at=i=>i.deep?ORDER.indexOf("under")-.05:i.tucked?ORDER.indexOf("knit")-.05:i.slot==="shoes"&&tuck?ORDER.indexOf("bottom")+.05:i.slot==="shoes"&&g("dress")?.train?ORDER.indexOf("dress")+.1:i.slot==="belt"&&(g("dress")||/wrap-belt/.test(i.id))?ORDER.indexOf("dress")+.5:i.slot==="necklace"&&(hood||CARDIGAN(g("knit")))?ORDER.indexOf("knit")-.1:i.slot==="necklace"?ORDER.indexOf("vest")-.1:ORDER.indexOf(i.slot)
 return has.sort((a,b)=>at(a)-at(b))}const pictures=async w=>{busy++
 try{await Promise.all([D.body,D.trim,D.hands,...w.flatMap(i=>PARTS.map(k=>i[k]).filter(Boolean)),...browBits(w)].map(load))}finally{busy--
 tidy()}}
@@ -1622,7 +1768,8 @@ to.globalCompositeOperation=how
 to.drawImage(s.canvas,0,0)}const SNUG={"light-blue-sparkle-halter-dress":1700,"pink-rose-one-shoulder-dress":1700,pants:1950,"black-leggings":1500,"black-capris":1500,"white-foldover-capris":1500,"grey-pinstripe-flares":1500,"navy-flared-trousers":1500}
 const HIP=1300
 const model=k=>k&&(by[k]?.model||k.split("~")[0])
-function paint(o,w,to){const back=x,g=s=>by[o[s]],hood=g("knit")?.hood
+function paint(o,w,to){w=slim(w)
+const back=x,g=s=>by[o[s]],hood=g("knit")?.hood
 x=to
 const covered=w.some(i=>["under","top","dress","knit"].includes(i.slot)||i.tucked||i.slot==="vest"&&(i.closedOf||i.outer))
 x.globalCompositeOperation="source-over"
@@ -1643,7 +1790,7 @@ w.forEach(i=>i.skin&&put(i.skin))
 const hat=w.find(i=>i.slot==="hat"&&i.cut)
 if(hat){x.globalCompositeOperation="destination-out"
 x.drawImage(rim(hat).up,0,0)
-x.globalCompositeOperation="source-over"}const v=w.find(i=>i.slot==="vest"&&!i.tucked)||w.find(i=>i.slot==="knit")||w.find(i=>i.slot==="under"&&i.line)||w.find(i=>(i.slot==="top"||i.slot==="dress")&&i.line)
+x.globalCompositeOperation="source-over"}const v=w.find(i=>i.slot==="vest"&&!i.tucked)||w.find(i=>i.slot==="knit")||armTop(w)||w.find(i=>i.slot==="dress"&&i.line)
 const shirt=w.find(i=>i.tucked)||["top","under"].map(s=>w.find(i=>i.slot===s)).find(i=>i?.collar)
 const skirt=o.skirt&&w.find(i=>i.id===o.skirt&&i.slot==="overskirt")
 const tuck=under(g("shoes"),g("bottom")),tucked=o.tuck&&tuckFits(w,o.tuck)
@@ -1693,7 +1840,8 @@ if(sleeves){s.clearRect(0,940,560,900)
 s.clearRect(944,940,560,900)
 s.clearRect(0,1180,600,600)
 s.clearRect(904,1180,600,600)}if(hands)s.drawImage(D.hands.el,D.hands.x,D.hands.y)
-x.drawImage(s.canvas,0,0)}if(i.slot==="shoes"&&g("socks")&&!tuck){const f=stocking(g("socks"),i,covered?D.trim:D.body).over
+x.drawImage(s.canvas,0,0)}{const f=collarOn(i,w)
+if(f)put(f)}if(i.slot==="shoes"&&g("socks")&&!tuck){const f=stocking(g("socks"),i,covered?D.trim:D.body).over
 if(f)put(f)}if(shirt?.collar&&!hood&&shirt!==i&&(i.slot==="knit"||i.slot==="vest"&&i.soft&&!i.tucked))put(shirt.collar)
 if(i.slot==="vest"&&hood&&!STANDS(i)&&!(i.fam==="grey-wool-alpaca-jacket"&&(i.vary.Front==="Buttoned up"||/zip-hoodie/.test(g("knit").id))))put(hood)
 if(low)x.restore()})
@@ -1721,19 +1869,22 @@ function putOn(o,i){o={...o}
 if(STACK[i.slot]){STACK[i.slot].forEach(k=>delete o[k])
 o[i.slot]=i.id
 return o}if(i.slot==="bottom"&&o.skirt)o[SKIRT(i)?"skirt":"bottom"]=i.id
-else if(i.slot==="top"&&o.under&&LONG(i))o.under=i.id
-else{if(i.slot==="top"&&!OVER(i))delete o.under
-o[i.slot]=i.id}if(i.slot==="dress"){delete o.top
+else if(LONG(i)&&LONG(by[o.under])&&OVER(by[o.top]))o.under=i.id
+else o[i.slot]=i.id
+if(i.slot==="dress"){delete o.top
 delete o.under
+delete o.under2
 delete o.bottom
 delete o.skirt
 delete o.overskirt}if(["top","bottom","overskirt"].includes(i.slot))delete o.dress
-return clean(o)}function layerLabel(o,i){const t=by[o.top],b=by[o.bottom]
+return clean(o)}function layerLabel(o,i){if(i.slot==="top")return topMove(o,i)?.[0]||null
+const b=by[o.bottom]
 if(keyOf(o,i))return null
 const l=STACK[i.slot]
 if(l)return o[i.slot]&&l.some(k=>!o[k])&&(i.slot!=="ring"||l.every(k=>!by[o[k]]||apart(by[o[k]],i)))?"Layer with it":null
-return SKIRT(i)&&LEGS(b)?"Layer over":LEGS(i)&&SKIRT(b)?"Layer under":LONG(i)&&OVER(t)&&!o.under?"Layer under":OVER(i)&&LONG(t)?"Layer over":null}function layer(o,i){o={...o}
+return SKIRT(i)&&LEGS(b)?"Layer over":LEGS(i)&&SKIRT(b)?"Layer under":null}function layer(o,i){o={...o}
 if(!layerLabel(o,i))return o
+if(i.slot==="top")return clean(setTops(o,topMove(o,i)[1]))
 if(STACK[i.slot])o[STACK[i.slot].find(k=>!o[k])]=i.id
 else if(SKIRT(i))o.skirt=i.id
 else if(LEGS(i)){o.skirt=o.bottom
@@ -2423,7 +2574,7 @@ closeLetter()})
 letterBox.addEventListener("close",()=>{post.hidden=false})
 if(from("dressup-letter",false))post.hidden=false
 else openLetter("sealed")
-const NOTES=[{v:"1.14",date:"29 December 2026",lines:["Three photoshoots to choose from: a new page of photos, a magazine and a photo booth.","New game, A day out: dress her for five places and get a page in her diary."]},{v:"1.13",date:"29 December 2026",lines:["Tights and socks now fit in every sandal and open shoe.",'The magnifier searches with real style names, and "New in shops" opens a regular Google page.']},{v:"1.12",date:"28 December 2026",lines:["Take photos whenever you like, and get five more minutes when the time is up.","Tuck in your tops, and layer bracelets and rings.","New colors keep the print, and you can always go back to the original. The little magnifier finds a piece in real shops."]},{v:"1.11",date:"28 December 2026",lines:["New: a grey wool jacket. Wear it open, with the collar down or buttoned up."]},{v:"1.10",date:"28 December 2026",lines:["Cleaner edges on hair, pants, a scarf and the black tights."]},{v:"1.9",date:"28 December 2026",lines:["Bags now hang naturally with every top, jacket and coat."]},{v:"1.8",date:"28 December 2026",lines:["Cleaner edges on many clothes, bags and hairstyles."]},{v:"1.7",date:"27 December 2026",lines:["On iPad, and on a phone held sideways, you see more of the model, and nothing covers her shoes."]},{v:"1.6",date:"27 December 2026",lines:["Tights now stay neatly under all dresses, skirts and pants."]},{v:"1.5",date:"27 December 2026",lines:["Tights no longer stick out beside two of the long dresses."]},{v:"1.4",date:"27 December 2026",lines:["Small tidy-ups on six older clothes and shoes."]},{v:"1.3",date:"27 December 2026",lines:["Hair falls naturally under every hat.","No more thin black lines above seven hairstyles."]},{v:"1.2",date:"26 December 2026",lines:["Cleaner edges on eight hairstyles.","No more white spots in her eyes with the middle part."]},{v:"1.1",date:"26 December 2026",lines:["New pieces: a lace top, a velvet kimono, two fringe bags, a tapestry jacket, jewelry, a hairstyle and more. They say NEW until you try them on.","Some come in versions: choose sleeves, ruffles, fringe or strap length while she wears them.","The closet now opens with the whole racks, and several hairstyles are tidier around her face."]}]
+const NOTES=[{v:"1.15",date:"30 December 2026",lines:["Layer your tops: wear up to three over each other, and choose which one is on top."]},{v:"1.14",date:"29 December 2026",lines:["Three photoshoots to choose from: a new page of photos, a magazine and a photo booth.","New game, A day out: dress her for five places and get a page in her diary."]},{v:"1.13",date:"29 December 2026",lines:["Tights and socks now fit in every sandal and open shoe.",'The magnifier searches with real style names, and "New in shops" opens a regular Google page.']},{v:"1.12",date:"28 December 2026",lines:["Take photos whenever you like, and get five more minutes when the time is up.","Tuck in your tops, and layer bracelets and rings.","New colors keep the print, and you can always go back to the original. The little magnifier finds a piece in real shops."]},{v:"1.11",date:"28 December 2026",lines:["New: a grey wool jacket. Wear it open, with the collar down or buttoned up."]},{v:"1.10",date:"28 December 2026",lines:["Cleaner edges on hair, pants, a scarf and the black tights."]},{v:"1.9",date:"28 December 2026",lines:["Bags now hang naturally with every top, jacket and coat."]},{v:"1.8",date:"28 December 2026",lines:["Cleaner edges on many clothes, bags and hairstyles."]},{v:"1.7",date:"27 December 2026",lines:["On iPad, and on a phone held sideways, you see more of the model, and nothing covers her shoes."]},{v:"1.6",date:"27 December 2026",lines:["Tights now stay neatly under all dresses, skirts and pants."]},{v:"1.5",date:"27 December 2026",lines:["Tights no longer stick out beside two of the long dresses."]},{v:"1.4",date:"27 December 2026",lines:["Small tidy-ups on six older clothes and shoes."]},{v:"1.3",date:"27 December 2026",lines:["Hair falls naturally under every hat.","No more thin black lines above seven hairstyles."]},{v:"1.2",date:"26 December 2026",lines:["Cleaner edges on eight hairstyles.","No more white spots in her eyes with the middle part."]},{v:"1.1",date:"26 December 2026",lines:["New pieces: a lace top, a velvet kimono, two fringe bags, a tapestry jacket, jewelry, a hairstyle and more. They say NEW until you try them on.","Some come in versions: choose sleeves, ruffles, fringe or strap length while she wears them.","The closet now opens with the whole racks, and several hairstyles are tidier around her face."]}]
 const NEWS_MAX=3
 {const now=NOTES[0].v,newer=(a,b)=>a.localeCompare(b,"en",{numeric:true})>0,saved=from("dressup-news",null)
 const seen=saved??(from("dressup-letter",false)?"1.0":now),missed=NOTES.filter(n=>newer(n.v,seen))
